@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" 
+    href="https://pyscript.net/releases/2024.1.1/core.css">
+        <script type="module" 
+    src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+        <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link
+    href='https://fonts.googleapis.com/css?family=Anton SC' rel='stylesheet'>
+        <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+        />
+        <title>ICT 10 PYTHON</title>
+        <style>
+            span div{ /* hides all the other div inside the span tag */
+                display: none;
+            }
+            span div:last-child{ /* it will only show the last div inside span tag*/
+                display: inline;
+            }
+        </style>
+    </head>
+
+<!-- Order Section -->
+        <div id="order" class="mt-5 container">
+            <h3 class="text-center mb-4 text-danger" style="font-family: 'Anton SC';">Ordering Form</h3>
+            <div class="row">
+                <!-- For Menu Pictures -->
+                <div class="col-md-5">
+                    <h5 class="mb-3" style="font-family: 'Anton SC';">Menu</h5>
+                    <form id="orderForm">
+
+                        <label><input type="checkbox" value="150">Chocolate Protein Shake</input></label>
+                        <br />
+                        <label><input type="checkbox" value="170">Strawberry Protein Shake</input></label>
+                        <br />
+                        <label><input type="checkbox" value="180">Matcha Protein Shake</input></label>
+                        <br />
+                        <label><input type="checkbox" value="80">Fit Delight Cupcake</input></label>
+                        <br />
+                        <label><input type="checkbox" value="60">Protein Bar</input></label>
+
+                        <br /><br />
+                        <button type="button" py-click="placeOrder" class="btn btn-danger">Place Order</button> <br />
+                        
+                    </form>
+                </div>
+                <!-- For Menu Form -->
+                <div class="col-md-7">
+                    <h5 style="font-family: 'Anton SC';">Customer Details:</h5>
+                    <br />
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Customer Name:</label>
+                            <input type="text" id="name" placeholder="Enter your name" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address:</label>
+                            <input type="text" id="address" placeholder="Enter your address" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="number1" class="form-label">Contact Number:</label>
+                            <input type="number" id="number1" placeholder="Enter contact number" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email1" class="form-label">Email Address:</label>
+                            <input type="email" id="email1" placeholder="Enter email" class="form-control">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <!-- order summary section -->
+        <!-- d-none is used to hide orderSummary div -->
+        <div id="orderSummary" class="container mb-5 mt-3 d-none"> 
+            <div class="card p-3">
+                <h5 style="font-family: 'Anton SC'; letter-spacing: 1px;">Order Summary</h5>
+                <br />
+                <p class="fw-bold">Order For:<span id="cname" class="fw-normal"></span></p>
+                <p class="fw-bold">Address:<span id="cad" class="fw-normal"></span></p>
+                <p class="fw-bold">Contact Number:<span id="cnum" class="fw-normal"></span></p>
+                <p class="fw-bold">Email:<span id="em" class="fw-normal"></span></p>
+                <p class="fw-bold">Total:<span id="total" class="fw-normal"></span></p>
+            </div>
+        </div>
+        <!-- linking python codes -->
+        <script type="py" src="main.py"></script>
+    </body>
+</html>
